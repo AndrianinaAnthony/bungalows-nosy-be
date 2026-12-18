@@ -46,4 +46,24 @@ final class Tarification
         $we = self::weekEnd($nuit);
         return intdiv($base * $saison * $we + 5000, 10000);
     }
+
+        /** Séjour minimal (R7) */
+    public static function sejourMinimal(array $nuits): int
+    {
+        // 5 nuits si au moins une nuit entre le 24/12 et le 01/01 inclus
+        foreach ($nuits as $n) {
+            $mois = (int) substr($n, 5, 2);
+            $jour = (int) substr($n, 8, 2);
+            if (($mois === 12 && $jour >= 24) || ($mois === 1 && $jour <= 1)) {
+                return 5;
+            }
+        }
+        // 3 nuits si au moins une nuit de haute saison
+        foreach ($nuits as $n) {
+            if (self::saison($n) === 150) {
+                return 3;
+            }
+        }
+        return 1;
+    }
 }
