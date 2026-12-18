@@ -1,15 +1,15 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** RAMANANDRAISOA Andrianina Anthony
+**Groupe / classe :** B
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | ETU004108| |
+| 2 | ETU004108| |
+| 3 | ETU004108| |
 
 ## Architecture choisie
 
@@ -29,7 +29,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
+1. Deux sejours se chevauchent si et seulement si arrivee1 < depart2 et arrivee2 < depart1, les inegalites sont strictes : une arrivee le jour d'un depart ne partage aucune nuit, donc ne chevauche pas. En SQL : WHERE arrivee < :depart AND depart > :arrivee
+
+
 2. 
 
 ## Bogue le plus instructif
