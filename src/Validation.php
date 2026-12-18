@@ -61,6 +61,20 @@ final class Validation
             $erreurs[] = "Capacite dépassee : $places places demandees pour {$bungalow['capacite']}";
         }
 
+        // R7 : sjour minimal
+        if ($erreurs === []) {
+            $nuits = Dates::nuits($d['arrivee'], $d['depart']);
+            $min = Tarification::sejourMinimal($nuits);
+            if (count($nuits) < $min) {
+                $erreurs[] = "Séjour minimal : $min nuits.";
+            }
+        }
+
+
         return $erreurs;
+
+        
     }
+
+    
 }

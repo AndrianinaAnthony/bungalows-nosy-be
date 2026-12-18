@@ -1,7 +1,7 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
+**Nom et prénom :** RAMANANDRAISOA Andrianina Anthony
+**Numéro étudiant :** ETU4108
 **Binôme avec :** NOM Prénom (ETU0000)
 
 ## Règle

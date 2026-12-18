@@ -22,6 +22,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12  | 1 | `src/Validation.php` : dates (R1), capacité (R3), adulte et 30 nuits (R4) | `f49c98c` | Départ = arrivée : refus ; Ylang 2/1 : refus capacité ; 0 adulte : refus ; 10 fév→13 mars : refus >30 nuits ; 10→12 déc 2026 : refus passé | Date invalide `2027-02-30` testée avec `curl` ; `Dates::lire` refuse aussi `2027-2-5` |
 | 3 | 18/12 13h15 | 1 | `src/Disponibilite.php` : requête SQL paramétrée (R2) + `ignorerId` | `f49c98c` | Ylang 14→16 jan : refus ; 13→15 jan : refus ; 16→18 jan : accepté ; Vanille 2→4 mars : refus fermeture ; 27 fév→1 mars : accepté | Bornes strictes `<` pour depart = arrivee |
 | 4 | 18/12 14h00 | 1 | Route `POST /devis` dans `public/index.php` | `f49c98c` | 15 essais du niveau 1 | Tous reussis, dont 30 février via `curl` |
+| 5 | 18/12 | 2 | Coefficient de saison (R5) | `c71a321` | 1er mai, 14 juillet, 15 juillet, 15 décembre, 5 janvier, 6 janvier | Haute saison fin d'annee : test sur mois/jour (pas l'année) |
+| 6 | 18/12 | 2 | Week-end et prix d'une nuit (R6) | `1cc92b5` | Vanille jeudi 4 fév : 180 000 ; vendredi 5 fev : 216 000 ; vendredi 16 juil : 324 000 | Arrondi entier : `intdiv(base × saison × we + 5000, 10000)` |
+| 7 | 18/12 | 2 | Sejour minimal (R7) | `75b0fd5` | Vanille 24→27 déc 2027 : refus (5 nuits) ; 14→16 juil 2027 : refus (3 nuits) ; 20→23 déc 2027 : accepte | Controle seulement si demande valide |
+
 
 ## Relectures croisées
 
