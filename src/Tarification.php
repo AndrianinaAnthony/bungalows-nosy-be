@@ -30,4 +30,20 @@ final class Tarification
         // Basse : reste
         return 100;
     }
+
+     /** Coefficient week-end (R6) */
+    public static function weekEnd(string $nuit): int
+    {
+        $d = Dates::lire($nuit);
+        $jour = (int) $d->format('N'); // 1=lundi ... 7=dimanche
+        return ($jour === 5 || $jour === 6) ? 120 : 100;
+    }
+
+    /** Prix d'une nuit (R6) : */
+    public static function prixNuit(int $base, string $nuit): int
+    {
+        $saison = self::saison($nuit);
+        $we = self::weekEnd($nuit);
+        return intdiv($base * $saison * $we + 5000, 10000);
+    }
 }
